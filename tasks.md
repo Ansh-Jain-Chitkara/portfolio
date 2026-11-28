@@ -28,12 +28,12 @@ _Last updated: 2026-11-28_
 | P1-13 | [ ] 👤 | Fill TODOs in `frontend/src/config/site.ts` (title, about, email, LinkedIn, skills) and `projects.ts` (pinned/overrides) | 0005 |
 | P1-14 | [~] | Node 20.20.2 installed + `package-lock.json` generated ✅ · Docker Desktop install **failed** (no admin rights, 0x8007029c) · Podman 5.8.2 present but **WSL2 VMs are blocked by policy** (`HCS/ERROR_LOGON_TYPE_NOT_GRANTED`, affects every distro) → 🚫 BLOCKED on IT | 0001 |
 | P1-15 | [~] | Verify: `npm run build` passes ✅ (2026-11-28) · `npm run dev` shows real repos — pending | — |
-| P1-16 | [ ] | Verify: `docker compose up -d --build` → http://localhost:8080 works, `/healthz` ok, deep link refresh ok | — |
-| P1-17 | [ ] 👤 | Add `NGROK_AUTHTOKEN` (+ optional `NGROK_DOMAIN`) to `.env`; verify public URL via http://localhost:4040 | 0003 |
+| P1-16 | [x] | Verify: `docker compose up -d --build` in Codespaces → `web` healthy (2026-11-28) | 0006 |
+| P1-17 | [x] | ngrok tunnel up via Codespaces secret → https://safari-props-seclusion.ngrok-free.dev (random URL; changes per restart unless `NGROK_DOMAIN` set) | 0003 |
 | P1-18 | [ ] | Add `frontend/public/resume.pdf` and set `resumeUrl` | 0005 |
 | P1-19 | [x] | `git init`, commits, pushed to https://github.com/Ansh-Jain-Chitkara/portfolio (`main`) | 0006 |
 | P1-20 | [x] | `.devcontainer/devcontainer.json` for Codespaces (docker-in-docker, Node 20, ngrok secrets) | 0006 |
-| P1-21 | [ ] 👤 | Add Codespaces secret `NGROK_AUTHTOKEN` (github.com/settings/codespaces), create Codespace, run `docker compose up -d --build` | 0006 |
+| P1-21 | [x] | Add Codespaces secret `NGROK_AUTHTOKEN` (github.com/settings/codespaces), create Codespace, run `docker compose up -d --build` | 0006 |
 
 ## Phase 2 — Backend API
 

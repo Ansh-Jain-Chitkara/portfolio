@@ -19,8 +19,16 @@ services:
     # Uses NGROK_DOMAIN (free static domain) when set, otherwise a random URL.
     entrypoint: ["/bin/sh", "-c"]
     command:
-      # --log stdout: without a TTY ngrok prints nothing, so log the tunnel URL for `docker compose logs ngrok`.
-      - 'if [ -n "$$NGROK_DOMAIN" ]; then exec ngrok http --log stdout --url="$$NGROK_DOMAIN" web:80; else exec ngrok http --log stdout web:80; fi'
+      # Overriding the entrypoint drops the image's default config, so recreate it: bind the inspector to
+      # 0.0.0.0:4040 (reachable via the published port). --log stdout: without a TTY ngrok prints nothing,
+      # so this makes the tunnel URL show in `docker compose logs ngrok`.
+      - |
+        printf 'version: 3\nagent:\n  web_addr: 0.0.0.0:4040\n' > /tmp/ngrok.yml
+        if [ -n "$$NGROK_DOMAIN" ]; then
+          exec ngrok http --config /tmp/ngrok.yml --log stdout --url="$$NGROK_DOMAIN" web:80
+        else
+          exec ngrok http --config /tmp/ngrok.yml --log stdout web:80
+        fi
     environment:
       NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?Set NGROK_AUTHTOKEN in .env}
       NGROK_DOMAIN: ${NGROK_DOMAIN:-}
