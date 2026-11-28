@@ -31,7 +31,7 @@ _Last updated: 2026-11-28_
 | P1-16 | [ ] | Verify: `docker compose up -d --build` → http://localhost:8080 works, `/healthz` ok, deep link refresh ok | — |
 | P1-17 | [ ] 👤 | Add `NGROK_AUTHTOKEN` (+ optional `NGROK_DOMAIN`) to `.env`; verify public URL via http://localhost:4040 | 0003 |
 | P1-18 | [ ] | Add `frontend/public/resume.pdf` and set `resumeUrl` | 0005 |
-| P1-19 | [~] | `git init` ✅ · first commit + push to GitHub — pending owner's repo details | 0006 |
+| P1-19 | [x] | `git init`, commits, pushed to https://github.com/Ansh-Jain-Chitkara/portfolio (`main`) | 0006 |
 | P1-20 | [x] | `.devcontainer/devcontainer.json` for Codespaces (docker-in-docker, Node 20, ngrok secrets) | 0006 |
 | P1-21 | [ ] 👤 | Add Codespaces secret `NGROK_AUTHTOKEN` (github.com/settings/codespaces), create Codespace, run `docker compose up -d --build` | 0006 |
 
