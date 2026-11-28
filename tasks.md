@@ -30,7 +30,7 @@ _Last updated: 2026-11-28_
 | P1-15 | [~] | Verify: `npm run build` passes ✅ (2026-11-28) · `npm run dev` shows real repos — pending | — |
 | P1-16 | [x] | Verify: `docker compose up -d --build` in Codespaces → `web` healthy (2026-11-28) | 0006 |
 | P1-17 | [x] | ngrok tunnel up via Codespaces secret → https://safari-props-seclusion.ngrok-free.dev (random URL; changes per restart unless `NGROK_DOMAIN` set) | 0003 |
-| P1-18 | [~] | `resume.pdf` added locally, `resumeUrl` set · not committed yet — PDF contains phone number, awaiting owner OK | 0007 |
+| P1-18 | [x] | `resume.pdf` published (owner chose to keep phone number in the PDF; it's still not rendered on the page) | 0007 |
 | P1-22 | [ ] 👤 | Add Credly badge URLs to `certifications[].url` in `site.ts` | 0007 |
 | P1-19 | [x] | `git init`, commits, pushed to https://github.com/Ansh-Jain-Chitkara/portfolio (`main`) | 0006 |
 | P1-20 | [x] | `.devcontainer/devcontainer.json` for Codespaces (docker-in-docker, Node 20, ngrok secrets) | 0006 |
