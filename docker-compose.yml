@@ -19,7 +19,8 @@ services:
     # Uses NGROK_DOMAIN (free static domain) when set, otherwise a random URL.
     entrypoint: ["/bin/sh", "-c"]
     command:
-      - 'if [ -n "$$NGROK_DOMAIN" ]; then exec ngrok http --url="$$NGROK_DOMAIN" web:80; else exec ngrok http web:80; fi'
+      # --log stdout: without a TTY ngrok prints nothing, so log the tunnel URL for `docker compose logs ngrok`.
+      - 'if [ -n "$$NGROK_DOMAIN" ]; then exec ngrok http --log stdout --url="$$NGROK_DOMAIN" web:80; else exec ngrok http --log stdout web:80; fi'
     environment:
       NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?Set NGROK_AUTHTOKEN in .env}
       NGROK_DOMAIN: ${NGROK_DOMAIN:-}
