@@ -293,6 +293,85 @@ img {
   color: var(--muted);
 }
 
+/* Experience timeline */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--border);
+}
+.timeline__item {
+  position: relative;
+  padding-bottom: 32px;
+}
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.timeline__head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.timeline__company {
+  color: var(--accent);
+}
+.timeline__period {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.timeline__list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+.timeline__list li {
+  margin-bottom: 6px;
+}
+
+/* Certifications & education */
+.creds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.cred {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.cred h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.cred p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.subsection__title {
+  margin: 32px 0 12px;
+  font-size: 1.15rem;
+}
+.awards {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
 .contact__lead {
   color: var(--muted);
   margin-top: 0;
@@ -314,8 +393,14 @@ img {
     gap: 20px;
     padding-top: 48px;
   }
+  .nav__brand {
+    display: none;
+  }
   .nav__links {
-    gap: 12px;
+    gap: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
   }
   .nav__links a {
     font-size: 0.85rem;

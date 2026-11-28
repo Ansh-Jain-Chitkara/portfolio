@@ -3,7 +3,9 @@ import { site } from '../config/site';
 const links = [
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
+  { href: '#credentials', label: 'Certifications' },
   { href: '#contact', label: 'Contact' },
 ];
 
