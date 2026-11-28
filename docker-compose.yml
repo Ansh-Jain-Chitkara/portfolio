@@ -1,0 +1,55 @@
+# Phase 1: nginx (static React build) + ngrok tunnel.  See decisions/0003 and 0004.
+#   docker compose up -d --build
+#   site:      http://localhost:8080
+#   ngrok UI:  http://localhost:4040  (shows the public URL)
+
+services:
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_DATA_SOURCE: ${VITE_DATA_SOURCE:-github}
+    image: portfolio-web:latest
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    # Uses NGROK_DOMAIN (free static domain) when set, otherwise a random URL.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - 'if [ -n "$$NGROK_DOMAIN" ]; then exec ngrok http --url="$$NGROK_DOMAIN" web:80; else exec ngrok http web:80; fi'
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?Set NGROK_AUTHTOKEN in .env}
+      NGROK_DOMAIN: ${NGROK_DOMAIN:-}
+    ports:
+      - "4040:4040"
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---- Phase 2: backend (enable with `--profile backend`) ----
+  # backend:
+  #   build: ./backend
+  #   profiles: ["backend"]
+  #   environment:
+  #     GITHUB_TOKEN: ${GITHUB_TOKEN}
+  #     DATABASE_URL: postgres://portfolio:${POSTGRES_PASSWORD}@db:5432/portfolio
+  #   restart: unless-stopped
+
+  # ---- Phase 3: database (enable with `--profile db`) ----
+  # db:
+  #   image: postgres:16-alpine
+  #   profiles: ["db"]
+  #   environment:
+  #     POSTGRES_USER: portfolio
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #     POSTGRES_DB: portfolio
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+# volumes:
+#   pgdata:

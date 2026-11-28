@@ -1,0 +1,29 @@
+{
+  // GitHub Codespaces / Dev Containers config (decisions/0006).
+  // Gives a Linux box with Docker + Node 20 so `docker compose up -d --build` runs unchanged.
+  "name": "portfolio",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" }
+  },
+  "hostRequirements": { "cpus": 2 },
+  "forwardPorts": [8080, 4040, 5173],
+  "portsAttributes": {
+    "8080": { "label": "Site (nginx)", "onAutoForward": "notify" },
+    "4040": { "label": "ngrok inspector", "onAutoForward": "silent" },
+    "5173": { "label": "Vite dev server", "onAutoForward": "notify" }
+  },
+  // NGROK_AUTHTOKEN / NGROK_DOMAIN come from Codespaces secrets (github.com/settings/codespaces)
+  // and are exposed as env vars, which docker compose reads when there is no .env file.
+  "secrets": {
+    "NGROK_AUTHTOKEN": { "description": "ngrok authtoken — https://dashboard.ngrok.com/get-started/your-authtoken" },
+    "NGROK_DOMAIN": { "description": "Optional free static ngrok domain, e.g. something.ngrok-free.app" }
+  },
+  "postCreateCommand": "cd frontend && npm ci",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-azuretools.vscode-docker"]
+    }
+  }
+}

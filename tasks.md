@@ -1,0 +1,65 @@
+# Tasks
+
+Single source of truth for progress. Update the checkbox + status when a task changes.
+Decisions behind tasks live in [`decisions/`](decisions/README.md).
+
+Legend: `[x]` done · `[ ]` todo · `[~]` in progress · 👤 needs the owner (Ansh)
+
+_Last updated: 2026-11-28_
+
+---
+
+## Phase 1 — Static frontend + Docker + nginx + ngrok
+
+| ID | | Task | ADR |
+|----|---|------|-----|
+| P1-01 | [x] | Create `tasks.md` and `decisions/` (ADR index + template) | — |
+| P1-02 | [x] | Record ADRs 0001–0005 (stack, GitHub data, ngrok, phasing, sections) | 0001–0005 |
+| P1-03 | [x] | Scaffold React + Vite + TS app in `frontend/` | 0001 |
+| P1-04 | [x] | Data layer: `Project`/`Profile` types, `githubSource`, `apiSource` stub, env switch | 0004 |
+| P1-05 | [x] | Curation config (pinned / hidden / overrides) + sorting | 0002 |
+| P1-06 | [x] | localStorage cache (1 h TTL, stale fallback on API failure) | 0002 |
+| P1-07 | [x] | Sections: Nav, Hero/About, Projects grid, Skills, Contact/Resume, Footer | 0005 |
+| P1-08 | [x] | Styling: responsive, light/dark, reduced-motion | 0001 |
+| P1-09 | [x] | Multi-stage `frontend/Dockerfile` (node build → nginx serve, healthcheck) | 0001 |
+| P1-10 | [x] | `nginx/default.conf`: SPA fallback, gzip, caching, security headers, commented `/api` | 0004 |
+| P1-11 | [x] | `docker-compose.yml`: `web` + `ngrok`, reserved `backend`/`db` blocks; `.env.example` | 0003 |
+| P1-12 | [x] | `backend/README.md` placeholder with Phase 2 contract | 0004 |
+| P1-13 | [ ] 👤 | Fill TODOs in `frontend/src/config/site.ts` (title, about, email, LinkedIn, skills) and `projects.ts` (pinned/overrides) | 0005 |
+| P1-14 | [~] | Node 20.20.2 installed + `package-lock.json` generated ✅ · Docker Desktop install **failed** (no admin rights, 0x8007029c) · Podman 5.8.2 present but **WSL2 VMs are blocked by policy** (`HCS/ERROR_LOGON_TYPE_NOT_GRANTED`, affects every distro) → 🚫 BLOCKED on IT | 0001 |
+| P1-15 | [~] | Verify: `npm run build` passes ✅ (2026-11-28) · `npm run dev` shows real repos — pending | — |
+| P1-16 | [ ] | Verify: `docker compose up -d --build` → http://localhost:8080 works, `/healthz` ok, deep link refresh ok | — |
+| P1-17 | [ ] 👤 | Add `NGROK_AUTHTOKEN` (+ optional `NGROK_DOMAIN`) to `.env`; verify public URL via http://localhost:4040 | 0003 |
+| P1-18 | [ ] | Add `frontend/public/resume.pdf` and set `resumeUrl` | 0005 |
+| P1-19 | [~] | `git init` ✅ · first commit + push to GitHub — pending owner's repo details | 0006 |
+| P1-20 | [x] | `.devcontainer/devcontainer.json` for Codespaces (docker-in-docker, Node 20, ngrok secrets) | 0006 |
+| P1-21 | [ ] 👤 | Add Codespaces secret `NGROK_AUTHTOKEN` (github.com/settings/codespaces), create Codespace, run `docker compose up -d --build` | 0006 |
+
+## Phase 2 — Backend API
+
+| ID | | Task | ADR |
+|----|---|------|-----|
+| P2-01 | [ ] | ADR: choose backend stack (Node/Express vs FastAPI) | new |
+| P2-02 | [ ] | `backend/` service + Dockerfile, `GET /api/health` | 0004 |
+| P2-03 | [ ] | `GET /api/projects`, `GET /api/profile` via GitHub token + server cache, curation server-side | 0004 |
+| P2-04 | [ ] | `POST /api/contact` with validation, rate limiting, email notification | 0005 |
+| P2-05 | [ ] | Enable compose `backend` service + nginx `/api/` proxy | 0004 |
+| P2-06 | [ ] | Frontend: build with `VITE_DATA_SOURCE=api`; add `ContactForm` component | 0004 |
+
+## Phase 3 — Database
+
+| ID | | Task | ADR |
+|----|---|------|-----|
+| P3-01 | [ ] | ADR: DB + migration tool (Postgres planned) | new |
+| P3-02 | [ ] | `db` service with volume; migrations | 0004 |
+| P3-03 | [ ] | Persist contact messages | — |
+| P3-04 | [ ] | Move curation (pinned/hidden/overrides) from `projects.ts` into DB | 0002 |
+| P3-05 | [ ] | Basic page-view / project-click analytics | — |
+
+## Phase 4 — Optional
+
+| ID | | Task |
+|----|---|------|
+| P4-01 | [ ] | Admin page (auth) to edit curation & read messages |
+| P4-02 | [ ] | CI: GitHub Actions build + push image |
+| P4-03 | [ ] | Custom domain |
