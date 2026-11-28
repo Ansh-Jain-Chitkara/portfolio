@@ -1,0 +1,5 @@
+# Keep LF everywhere: files run inside Linux containers/Codespaces (Dockerfile, nginx conf, compose).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
