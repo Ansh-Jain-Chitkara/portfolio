@@ -1,0 +1,9 @@
+# Used by builds whose context is the repo root (backend/Dockerfile, decisions/0008).
+# The frontend image uses ./frontend as context and its own frontend/.dockerignore.
+**/node_modules
+**/dist
+.git
+.devcontainer
+.env
+.env.*
+**/*.log

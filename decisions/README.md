@@ -14,6 +14,7 @@ can recover *why* the project looks the way it does without re-reading the whole
 | 0005 | [Phase 1 sections](0005-phase1-sections.md) | Accepted | 1 |
 | 0006 | [Run the container stack in GitHub Codespaces](0006-run-containers-in-codespaces.md) | Accepted | 1 |
 | 0007 | [Resume-driven content and extra sections](0007-resume-driven-content.md) | Accepted | 1 |
+| 0008 | [Backend stack: Node 20 + Express 5 + TypeScript](0008-backend-stack-node-express-ts.md) | Accepted | 2 |
 
 ## Template
 
