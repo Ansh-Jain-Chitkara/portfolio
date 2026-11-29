@@ -41,7 +41,7 @@ _Last updated: 2026-11-29_
 | ID | | Task | ADR |
 |----|---|------|-----|
 | P2-01 | [x] | ADR: choose backend stack → Node 20 + Express 5 + TS, reusing frontend types/curation | 0008 |
-| P2-02 | [~] | `backend/` service + Dockerfile, `GET /api/health` — code done, `npm run build` + health/404 verified locally ✅ (2026-11-29) · `docker build -f backend/Dockerfile .` to verify in Codespaces | 0008 |
+| P2-02 | [x] | `backend/` service + Dockerfile, `GET /api/health` — verified locally (build, health, 404) and in Codespaces (`docker build -f backend/Dockerfile .` → container `healthy`) (2026-11-29) | 0008 |
 | P2-03 | [ ] | `GET /api/projects`, `GET /api/profile` via GitHub token + server cache, curation server-side | 0004 |
 | P2-04 | [ ] | `POST /api/contact` with validation, rate limiting, email notification | 0005 |
 | P2-05 | [ ] | Enable compose `backend` service + nginx `/api/` proxy | 0004 |
