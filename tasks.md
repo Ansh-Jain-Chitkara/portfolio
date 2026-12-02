@@ -46,7 +46,7 @@ _Last updated: 2026-12-02_
 | P2-03a | [x] | Bug fix (affects Phase 1 too): pinned repos that are **forks** were hidden — 4 of 7 pins missing. Pinned now bypasses fork/archived filter | 0002 |
 | P2-04 | [x] | `POST /api/contact` — validation, 5/15 min/IP rate limit, honeypot, Gmail SMTP via Nodemailer (log mode when unset). Verified locally: 400/202/429 + log mode (2026-12-02). Real email send not yet tested | 0009 |
 | P2-04a | [ ] 👤 | Turn on Google 2-Step Verification, create an app password, add Codespaces secrets `SMTP_USER` + `SMTP_PASS` | 0009 |
-| P2-05 | [~] | Compose `backend` service (always on, healthy-gated, `TRUST_PROXY_HOPS=2`) + nginx `^~ /api/` proxy. Code done; **needs `docker compose up` in Codespaces** (no local Docker) | 0010 |
+| P2-05 | [x] | Compose `backend` service (always on, healthy-gated, `TRUST_PROXY_HOPS=2`) + nginx `^~ /api/` proxy. Verified in Codespaces: backend + web healthy, `/api/health` ok via nginx, ngrok tunnel up (2026-12-02) | 0010 |
 | P2-06 | [x] | `VITE_DATA_SOURCE=api` default in compose; `ContactForm` (field errors, honeypot, a11y) shown only in api mode; Vite dev proxy. Verified locally via `vite preview` → backend (2026-12-02) | 0010 |
 | P2-07 | [ ] | Verify full stack in Codespaces: `/api/health`, projects load from `/api`, contact form sends a real email via ngrok URL | 0010 |
 | P2-08 | [ ] | Merge `phase2-backend` → `main` (switches live site to api mode) | 0010 |
