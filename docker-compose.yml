@@ -1,6 +1,6 @@
-# Phase 1: nginx (static React build) + ngrok tunnel.  See decisions/0003 and 0004.
+# Phase 2: ngrok → nginx (static React build, /api proxy) → backend.  See decisions/0003, 0004, 0010.
 #   docker compose up -d --build
-#   site:      http://localhost:8080
+#   site:      http://localhost:8080        (API: http://localhost:8080/api/health)
 #   ngrok UI:  http://localhost:4040  (shows the public URL)
 
 services:
@@ -8,10 +8,30 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_DATA_SOURCE: ${VITE_DATA_SOURCE:-github}
+        # api = data + contact form via the backend (Phase 2). github = Phase 1 browser-only mode.
+        VITE_DATA_SOURCE: ${VITE_DATA_SOURCE:-api}
     image: portfolio-web:latest
     ports:
       - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy   # nginx resolves `backend` at startup
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .                     # repo root: imports shared frontend files (decisions/0008)
+      dockerfile: backend/Dockerfile
+    image: portfolio-backend:latest
+    environment:
+      # Prefer a dedicated PAT; in Codespaces the built-in GITHUB_TOKEN works too. Empty → unauthenticated.
+      GITHUB_TOKEN: ${PORTFOLIO_GITHUB_TOKEN:-${GITHUB_TOKEN:-}}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      CONTACT_TO: ${CONTACT_TO:-}
+      TRUST_PROXY_HOPS: "2"          # ngrok → nginx → backend
+    expose:
+      - "3000"                       # internal only; reached through nginx /api
     restart: unless-stopped
 
   ngrok:
@@ -38,15 +58,6 @@ services:
       web:
         condition: service_healthy
     restart: unless-stopped
-
-  # ---- Phase 2: backend (enable with `--profile backend`) ----
-  # backend:
-  #   build: ./backend
-  #   profiles: ["backend"]
-  #   environment:
-  #     GITHUB_TOKEN: ${GITHUB_TOKEN}
-  #     DATABASE_URL: postgres://portfolio:${POSTGRES_PASSWORD}@db:5432/portfolio
-  #   restart: unless-stopped
 
   # ---- Phase 3: database (enable with `--profile db`) ----
   # db:

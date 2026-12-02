@@ -1,6 +1,8 @@
 import { site } from '../config/site';
+import { contactFormEnabled } from '../services/contact';
+import ContactForm from './ContactForm';
 
-/** Phase 1: links only. Phase 2 adds a <ContactForm/> posting to /api/contact (decisions/0005). */
+/** Links + resume always; the form only when the backend exists (api mode, decisions/0009). */
 export default function Contact() {
   const { email, resumeUrl, socials } = site;
   const links = [
@@ -13,7 +15,11 @@ export default function Contact() {
   return (
     <section id="contact" className="section container">
       <h2 className="section__title">Contact</h2>
-      <p className="contact__lead">Open to opportunities and collaborations — reach out anywhere below.</p>
+      <p className="contact__lead">
+        Open to opportunities and collaborations —{' '}
+        {contactFormEnabled ? 'send me a message or reach out anywhere below.' : 'reach out anywhere below.'}
+      </p>
+      {contactFormEnabled && <ContactForm />}
       <div className="hero__actions">
         {links.map((l) => (
           <a key={l.label} className="btn" href={l.href} target="_blank" rel="noreferrer">

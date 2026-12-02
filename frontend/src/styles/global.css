@@ -372,6 +372,90 @@ img {
   color: var(--muted);
 }
 
+/* Contact form */
+.form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.form__field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.form__field input,
+.form__field textarea {
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: 100%;
+}
+.form__field textarea {
+  resize: vertical;
+}
+.form__field input:focus-visible,
+.form__field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.form__field [aria-invalid='true'] {
+  border-color: #dc2626;
+}
+.form__error,
+.form__alert {
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 400;
+  margin: 0;
+}
+.form .btn {
+  justify-self: start;
+  cursor: pointer;
+}
+.form .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.form__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form__done {
+  max-width: 640px;
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.form__done p {
+  margin-top: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .form__field [aria-invalid='true'] {
+    border-color: #f87171;
+  }
+  .form__error,
+  .form__alert {
+    color: #f87171;
+  }
+}
+
 .contact__lead {
   color: var(--muted);
   margin-top: 0;

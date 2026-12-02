@@ -38,7 +38,8 @@ Unknown `/api/*` routes return JSON `404 { error }`; errors return JSON `{ error
 - Mapping + curation come from `frontend/src/services/projects/github.ts` (shared with the browser source).
 - Shared contract/curation is imported from `../frontend/src/...` — keep those files browser-API-free.
 
-## Wiring it in (P2-05)
-1. Uncomment `backend` in `docker-compose.yml` (build context `.`, `dockerfile: backend/Dockerfile`).
-2. Uncomment the `/api/` block in `frontend/nginx/default.conf`.
-3. Rebuild the frontend with `VITE_DATA_SOURCE=api`.
+## Wiring (P2-05, decisions/0010)
+- `docker-compose.yml` runs `backend` always (internal port 3000, `TRUST_PROXY_HOPS=2` for ngrok → nginx).
+- nginx proxies `location ^~ /api/` → `http://backend:3000`.
+- The frontend is built with `VITE_DATA_SOURCE=api` (compose default), which also enables the contact form.
+- Local dev without Docker: `npm run dev` here + `VITE_DATA_SOURCE=api npm run dev` in `frontend/` (Vite proxies `/api`).

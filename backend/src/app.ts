@@ -7,8 +7,9 @@ export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
-  // nginx is the only proxy hop (decisions/0008) → req.ip is the real client address.
-  app.set('trust proxy', 1);
+  // Number of reverse proxies in front of us, so req.ip is the real client (rate limiting).
+  // Compose sets 2: ngrok → nginx → backend (decisions/0010). Default 1 = nginx only.
+  app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS ?? 1));
   app.use(express.json({ limit: '10kb' }));
 
   const api = express.Router();
