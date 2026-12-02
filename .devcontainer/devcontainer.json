@@ -18,7 +18,9 @@
   // and are exposed as env vars, which docker compose reads when there is no .env file.
   "secrets": {
     "NGROK_AUTHTOKEN": { "description": "ngrok authtoken — https://dashboard.ngrok.com/get-started/your-authtoken" },
-    "NGROK_DOMAIN": { "description": "Optional free static ngrok domain, e.g. something.ngrok-free.app" }
+    "NGROK_DOMAIN": { "description": "Optional free static ngrok domain, e.g. something.ngrok-free.app" },
+    "SMTP_USER": { "description": "Gmail address that sends contact-form notifications" },
+    "SMTP_PASS": { "description": "Google app password for SMTP_USER — https://myaccount.google.com/apppasswords" }
   },
   "postCreateCommand": "cd frontend && npm ci",
   "customizations": {

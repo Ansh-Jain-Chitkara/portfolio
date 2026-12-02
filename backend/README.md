@@ -14,7 +14,7 @@ Served behind nginx at `/api/*` (see `../decisions/0004-phased-architecture-and-
 | GET | `/api/health` → `{ status: "ok", uptimeSeconds }` | ✅ P2-02 |
 | GET | `/api/projects` → `Project[]` (shape: `frontend/src/services/projects/types.ts`), fetched with `GITHUB_TOKEN`, curated, cached | ✅ P2-03 |
 | GET | `/api/profile` → `Profile` | ✅ P2-03 |
-| POST | `/api/contact` → validated + rate-limited, email notification (persisted in Phase 3) | P2-04 |
+| POST | `/api/contact` `{name, email, message, website?}` → `202 {ok}` · `400 {error, fields}` · `429` · `502` — Gmail SMTP notification, 5/15 min/IP, honeypot (decisions/0009) | ✅ P2-04 |
 
 Unknown `/api/*` routes return JSON `404 { error }`; errors return JSON `{ error }` (500s are logged, message hidden).
 
@@ -22,7 +22,11 @@ Unknown `/api/*` routes return JSON `404 { error }`; errors return JSON `{ error
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `PORT` | `3000` | Listen port |
-| `GITHUB_TOKEN` | — | Optional. Fine-grained PAT with **no permissions** (public data only) → 5,000 req/h instead of 60. |
+| `GITHUB_TOKEN` | — | Optional. Fine-grained PAT with **no permissions** (public data only) → 5,000 req/h instead of 60. In Codespaces the built-in `GITHUB_TOKEN` works. |
+| `SMTP_USER` / `SMTP_PASS` | — | Gmail address + app password. Unset → contact messages are only logged. |
+| `CONTACT_TO` | `SMTP_USER` | Notification recipient. |
+| `SMTP_HOST` / `SMTP_PORT` | `smtp.gmail.com` / `465` | Override for another SMTP provider. |
+| `CONTACT_RATE_LIMIT` | `5` | Contact posts per IP per 15 min. |
 | `GITHUB_CACHE_TTL_SECONDS` | `600` | Server-side cache TTL for GitHub data. On upstream failure the stale value is served; with no cache → `502`. |
 
 ## Layout
@@ -30,6 +34,7 @@ Unknown `/api/*` routes return JSON `404 { error }`; errors return JSON `{ error
 - `src/server.ts` — reads `PORT` (default 3000), listens, shuts down gracefully on SIGTERM.
 - `src/github.ts` — GitHub fetch (token, timeout) + cached `getProjects`/`getProfile`.
 - `src/cache.ts` — in-memory TTL cache with in-flight de-duplication and stale-on-error.
+- `src/contact.ts` — `/api/contact` router: rate limit, honeypot, validation. `src/mailer.ts` — Nodemailer/Gmail.
 - Mapping + curation come from `frontend/src/services/projects/github.ts` (shared with the browser source).
 - Shared contract/curation is imported from `../frontend/src/...` — keep those files browser-API-free.
 

@@ -15,6 +15,7 @@ can recover *why* the project looks the way it does without re-reading the whole
 | 0006 | [Run the container stack in GitHub Codespaces](0006-run-containers-in-codespaces.md) | Accepted | 1 |
 | 0007 | [Resume-driven content and extra sections](0007-resume-driven-content.md) | Accepted | 1 |
 | 0008 | [Backend stack: Node 20 + Express 5 + TypeScript](0008-backend-stack-node-express-ts.md) | Accepted | 2 |
+| 0009 | [Contact form notifications via Gmail SMTP](0009-contact-email-gmail-smtp.md) | Accepted | 2 |
 
 ## Template
 

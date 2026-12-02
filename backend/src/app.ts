@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler } from 'express';
 import { getProfile, getProjects } from './github';
+import { contactRouter } from './contact';
 
 /** Builds the Express app (kept separate from server.ts so it can be tested without listening). */
 export function createApp() {
@@ -26,6 +27,9 @@ export function createApp() {
     res.set('Cache-Control', 'public, max-age=300').json(await getProfile());
   });
 
+  // P2-04: contact form → validated, rate-limited, emailed via Gmail SMTP (decisions/0009).
+  api.use('/contact', contactRouter());
+
   // Unknown /api routes → JSON 404 (never fall through to anything HTML-shaped).
   api.use((_req, res) => {
     res.status(404).json({ error: 'Not found' });
@@ -35,8 +39,11 @@ export function createApp() {
 
   const onError: ErrorRequestHandler = (err, _req, res, _next) => {
     const status = typeof err?.status === 'number' ? err.status : 500;
-    if (status >= 500) console.error(err);
-    res.status(status).json({ error: status >= 500 ? 'Internal server error' : err.message });
+    // 4xx messages are safe to show; 5xx only when the error opts in with `expose = true`.
+    const expose = status < 500 || err?.expose === true;
+    if (status >= 500 && !expose) console.error(err);
+    const message = err?.type === 'entity.parse.failed' ? 'Invalid JSON body.' : err.message;
+    res.status(status).json({ error: expose ? message : 'Internal server error' });
   };
   app.use(onError);
 
