@@ -66,8 +66,12 @@ export const githubSource: ProjectsSource = {
     const repos = await cached(`repos:${site.githubUsername}`, TTL_MS, () =>
       gh<GhRepo[]>(`/users/${user}/repos?per_page=100&sort=updated&type=owner`),
     );
+    // Pinned repos are always kept — several pinned repos on the profile are forks.
+    const pinned = new Set(projectsConfig.pinned.map((n) => n.toLowerCase()));
     const visible = repos.filter(
-      (r) => (projectsConfig.includeForks || !r.fork) && (projectsConfig.includeArchived || !r.archived),
+      (r) =>
+        pinned.has(r.name.toLowerCase()) ||
+        ((projectsConfig.includeForks || !r.fork) && (projectsConfig.includeArchived || !r.archived)),
     );
     return curate(visible.map(toProject));
   },
