@@ -5,7 +5,7 @@ Decisions behind tasks live in [`decisions/`](decisions/README.md).
 
 Legend: `[x]` done · `[ ]` todo · `[~]` in progress · 👤 needs the owner (Ansh)
 
-_Last updated: 2026-11-29_
+_Last updated: 2026-12-02_
 
 ---
 
@@ -42,7 +42,8 @@ _Last updated: 2026-11-29_
 |----|---|------|-----|
 | P2-01 | [x] | ADR: choose backend stack → Node 20 + Express 5 + TS, reusing frontend types/curation | 0008 |
 | P2-02 | [x] | `backend/` service + Dockerfile, `GET /api/health` — verified locally (build, health, 404) and in Codespaces (`docker build -f backend/Dockerfile .` → container `healthy`) (2026-11-29) | 0008 |
-| P2-03 | [ ] | `GET /api/projects`, `GET /api/profile` via GitHub token + server cache, curation server-side | 0004 |
+| P2-03 | [x] | `GET /api/projects`, `GET /api/profile` — optional `GITHUB_TOKEN`, 10-min in-memory cache (stale-on-error, 502 if empty), mapping/curation shared via `frontend/src/services/projects/github.ts`. Verified locally against live GitHub (2026-12-02) | 0008 |
+| P2-03a | [x] | Bug fix (affects Phase 1 too): pinned repos that are **forks** were hidden — 4 of 7 pins missing. Pinned now bypasses fork/archived filter | 0002 |
 | P2-04 | [ ] | `POST /api/contact` with validation, rate limiting, email notification | 0005 |
 | P2-05 | [ ] | Enable compose `backend` service + nginx `/api/` proxy | 0004 |
 | P2-06 | [ ] | Frontend: build with `VITE_DATA_SOURCE=api`; add `ContactForm` component | 0004 |
